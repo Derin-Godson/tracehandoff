@@ -1,11 +1,36 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tracehandoff — Meeting review</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
-<body><header><div class="brand"><span class="mark" aria-hidden="true">◫</span> Tracehandoff</div><span class="header-note">Meeting review</span></header>
-<main><section class="intro"><div><h1>From notes to next steps.</h1><p>Extract decisions, action items, and open questions. Check each one against the original notes before sharing.</p></div><span class="mode" id="mode">Loading extraction mode…</span></section>
-<div class="workspace"><section class="panel source" aria-labelledby="source-title"><div class="panel-head"><div><h2 id="source-title">Meeting notes</h2><p>Paste notes or try the sample.</p></div><button id="sample" class="subtle">Load sample</button></div>
+<meta name="description" content="Turn meeting notes into an evidence-backed, reviewed team handoff.">
+<title>Tracehandoff | Meeting review</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
+<body>
+<header><a class="brand" href="#"><span class="mark" aria-hidden="true">◫</span> Tracehandoff</a>
+<nav aria-label="Main"><a href="#workspace">Workspace</a><a href="#how">How it works</a><a href="#privacy">Privacy</a></nav></header>
+<main>
+<section class="intro">
+<div><h1>Turn meeting notes<br> into a <em>clear handoff.</em></h1>
+<p>Capture decisions, action items, and open questions. Check the original wording before anything leaves your workspace.</p>
+<a class="primary cta" href="#workspace">Open workspace</a></div>
+<div class="hero-example"><span class="kind" data-kind="action">Action item</span><h2>Book the electronics lab</h2>
+<p class="meta">Mina · Friday</p><blockquote>“Action: Book the electronics lab | Owner: Mina | Due: Friday”</blockquote>
+<p class="example-label">Example source excerpt</p></div></section>
+<div class="workspace" id="workspace">
+<section class="panel source" aria-labelledby="source-title"><div class="panel-head"><div><h2 id="source-title">Meeting notes</h2><p id="mode">Loading extraction mode…</p></div><div class="controls"><button id="sample" class="subtle">Load sample</button><button id="clear" class="quiet">Clear</button></div></div>
+<div class="meeting"><label>Meeting title <input id="meeting-title" maxlength="120" placeholder="Optional"></label><label>Meeting date <input id="meeting-date" type="date"></label></div>
 <label class="sr-only" for="notes">Meeting notes</label><textarea id="notes" maxlength="12000" placeholder="Paste your meeting notes here…" spellcheck="false"></textarea>
 <div class="panel-foot"><span id="count">0 / 12,000</span><button id="extract" class="primary" disabled>Extract handoff</button></div></section>
-<section class="panel review" aria-labelledby="review-title"><div class="panel-head"><div><h2 id="review-title">Review handoff</h2><p id="summary">Verified excerpts appear alongside each proposal.</p></div><button id="download" class="subtle" disabled>Export Markdown</button></div>
-<div id="results" class="results"><div class="empty"><div aria-hidden="true">◈</div><h3>No proposals yet</h3><p>Run extraction to review what the team decided and what still needs attention.</p></div></div>
-<div class="panel-foot"><span id="status" role="status" aria-live="polite"></span></div></section></div></main></body></html>
+<section class="panel review" aria-labelledby="review-title"><div class="panel-head"><div><h2 id="review-title">Review handoff</h2><p id="summary">Source excerpts appear beside each proposal.</p></div></div>
+<div id="review-tools" class="review-tools" hidden><label>Category <select id="filter"><option value="">All categories</option><option value="decision">Decisions</option><option value="action">Action items</option><option value="question">Open questions</option></select></label>
+<div class="controls"><button id="accept-visible" class="subtle">Accept visible</button><button id="deselect" class="quiet">Clear approvals</button></div></div>
+<div id="results" class="results"><div class="empty"><h3>No proposals yet</h3><p>Extract a handoff to check what the team decided and what still needs attention.</p></div></div>
+<div class="panel-foot export"><label>Format <select id="format"><option value="md">Markdown</option><option value="json">JSON</option></select></label>
+<div class="controls"><button id="preview" class="subtle" disabled>Preview</button><button id="download" class="primary" disabled>Download</button></div></div>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+</section></div>
+<section class="explain" id="how"><h2>How it works</h2><div class="steps">
+<div><h3>Extract</h3><p>Start with your notes or the robotics club example. Tracehandoff proposes decisions, actions, and questions.</p></div>
+<div><h3>Review</h3><p>Check the exact excerpts, revise proposal wording, and accept or reject each item.</p></div>
+<div><h3>Share</h3><p>Preview the handoff and download your approved items for the team.</p></div></div></section>
+<section class="explain privacy" id="privacy"><h2>Privacy and processing</h2><p>The public demo processes notes in your browser and does not store them after the tab closes. In the optional Node app, extraction sends notes to its API and, when available and configured, to the selected Ollama service.</p></section>
+</main><footer><span>Tracehandoff · Zyrelyx Global AI Hackathon</span><a href="https://github.com/Derin-Godson/tracehandoff">Source code and credits</a></footer>
+<dialog id="export-dialog" aria-labelledby="preview-title"><form method="dialog"><h2 id="preview-title">Export preview</h2><button class="subtle">Close</button></form><pre id="export-text"></pre></dialog>
+</body></html>

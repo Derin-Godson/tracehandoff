@@ -2,6 +2,7 @@ import express from 'express';
 import helmet from 'helmet';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {extract} from './extract.mjs';
+import {extractLocally} from './local-extract.mjs';
 
 export function createServer({model = process.env.OLLAMA_MODEL, host = process.env.OLLAMA_HOST || 'http://127.0.0.1:11434', request} = {}) {
   const app = express();
@@ -12,7 +13,17 @@ export function createServer({model = process.env.OLLAMA_MODEL, host = process.e
       baseUri:["'none'"],upgradeInsecureRequests:null}
   }}));
   app.use((_req,res,next) => { res.set('Cache-Control','no-store'); next(); });
-  app.get('/api/status',(_req,res) => res.json({model:Boolean(model)}));
+  app.get('/api/status', async (_req,res) => {
+    let available = false;
+    if (model) {
+      try {
+        const response = await (request || fetch)(new URL('/api/tags',host),{signal:AbortSignal.timeout(2000)});
+        const models = response.ok ? (await response.json()).models : [];
+        available = models.some(({name}) => name === model || name === model + ':latest');
+      } catch { available = false; }
+    }
+    return res.json({model:Boolean(model),available});
+  });
   app.post('/api/extract', express.json({limit:'80kb'}), async (req,res) => {
     if (!req.is('application/json')) return res.status(415).json({error:'Expected JSON.'});
     const notes = req.body?.notes;
@@ -22,7 +33,10 @@ export function createServer({model = process.env.OLLAMA_MODEL, host = process.e
     if (running >= 2) return res.status(429).json({error:'Extraction is busy. Try again shortly.'});
     running++;
     try { return res.json(await extract(notes,{model,host,request})); }
-    catch { return res.status(502).json({error:'AI extraction failed. Check the model service and retry.'}); }
+    catch {
+      const fallback = extractLocally(notes);
+      return res.json({...fallback,status:'Ollama did not return usable output. ' + fallback.status});
+    }
     finally { running--; }
   });
   app.use(express.static(fileURLToPath(new URL('./public',import.meta.url)), {cacheControl:false,etag:false,lastModified:false}));

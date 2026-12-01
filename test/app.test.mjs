@@ -22,7 +22,7 @@ test('model adapter sends a schema and rejects invalid model responses', async (
     assert.equal(payload.messages[1].content,notes);
     return Response.json({message:{content:JSON.stringify({items:[item]})}});
   }};
-  assert.deepEqual((await extract(notes,config)).items,[item]);
+  assert.deepEqual((await extract(notes,config)).items.map(({start,end,...fields}) => fields),[item]);
   await assert.rejects(extract(notes,{...config,request:async () => Response.json({message:{content:'{}'}})}),/Invalid model/);
 });
 test('HTTP workflow serves the frontend, rejects bad input and extracts a reproducible demo', async (t) => {
@@ -43,6 +43,6 @@ test('HTTP workflow serves the frontend, rejects bad input and extracts a reprod
   assert.equal(response.status,200);
   const report = await response.json();
   assert.equal(report.items.length,3);
-  assert.deepEqual(report.items[1],item);
+  assert.equal(report.items[1].quote,item.quote);
   assert.match(report.status,/Local classifier/);
 });

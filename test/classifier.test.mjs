@@ -15,5 +15,5 @@ test('the local model classifies new unlabelled text and abstains on background 
     ['decision',lines[0]], ['action',lines[1]], ['question',lines[2]]
   ]);
   assert.equal(report.items[1].owner,'');
-  assert.equal(report.items[1].due,'');
+  assert.equal(report.items[1].due,'tomorrow');
 });
