@@ -1,0 +1,38 @@
+# Tracehandoff
+
+Tracehandoff converts meeting notes into a reviewable handoff for student teams. Suggested commitments, decisions, and open questions appear beside an exact source excerpt. Reviewers select individual proposals and export the approved items as Markdown.
+
+## Run locally
+
+Requires Node.js 22+ and npm.
+
+```sh
+npm ci
+npm test
+npm start
+```
+
+Open http://127.0.0.1:4173. Load the sample, extract the proposals, select a few, and export. The default mode uses an embedded Naive Bayes model trained on 32 synthetic examples. It also recognizes explicitly labelled lines. The model groups unlabelled lines using their wording and abstains when the top scores are too close. It handles English meeting notes with one thought per line and may miss or mislabel items.
+
+## Run with AI
+
+Start an Ollama instance and pull a model, for example `ollama pull qwen2.5:3b`. Run `npm start` with `OLLAMA_MODEL=qwen2.5:3b` in the environment. Set `OLLAMA_HOST` if the model service listens somewhere other than `http://127.0.0.1:11434`. In PowerShell use `$env:OLLAMA_MODEL = 'qwen2.5:3b'` before running the start command. Configure only a model service you trust. Meeting notes go to that service when AI mode is enabled.
+
+## Architecture
+
+In the default mode, Wink classifies unlabelled lines locally. In optional LLM mode, the browser makes a same-origin request to an Express API. Helmet applies restrictive browser headers. The Ollama SDK sends the notes and a JSON Schema to the configured model, and Ajv independently validates the result. A deterministic evidence check drops missing or duplicate quotations and clears owner or due values absent from the excerpt. A human confirms each exported item. A matching excerpt cannot prove that the model's interpretation is correct, so the interface shows the quote and proposal together. Notes are held in memory for the request and the current browser view.
+
+## Upstream components
+
+- [Express](https://github.com/expressjs/express), MIT — HTTP routes, bounded JSON parsing, static assets.
+- [Helmet](https://github.com/helmetjs/helmet), MIT — response security headers.
+- [Ajv](https://github.com/ajv-validator/ajv), MIT — output schema validation.
+- [Ollama JS](https://github.com/ollama/ollama-js), MIT — model client. The separate [Ollama runtime](https://github.com/ollama/ollama) serves the model.
+
+- [Wink Naive Bayes](https://github.com/winkjs/wink-naive-bayes-text-classifier), MIT — embedded text classification.
+
+The product interface, evidence filter, review workflow, and export are original to this project. Dependency releases and transitive versions are recorded in the npm lockfile. Check the chosen model's license before redistribution. The project license is proposed MIT for your review before publication.
+
+## Deployment
+
+The Dockerfile exposes port 4173. Deploy it behind TLS with access controls and request rate limits, and use a reachable model service. Keep the service private until deployment approval. An anonymous public model endpoint would require additional abuse controls. The app has no accounts or durable storage.
