@@ -1,3 +1,4 @@
+const staticMode = typeof TRACEHANDOFF_STATIC !== 'undefined' && TRACEHANDOFF_STATIC;
 const get = (id) => document.getElementById(id);
 const notes = get('notes'), results = get('results'), extract = get('extract'), download = get('download');
 const sample = [
@@ -62,13 +63,19 @@ extract.onclick = async () => {
   get('status').textContent = 'Extracting…';
   sync();
   try {
-    const response = await fetch('/api/extract', {
-      method: 'POST',
-      headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({notes: notes.value})
-    });
-    const report = await response.json();
-    if (!response.ok) throw new Error(report.error);
+    let report;
+    if (staticMode) {
+      const {extractLocally} = await import('../local-extract.mjs');
+      report = extractLocally(notes.value);
+    } else {
+      const response = await fetch('/api/extract', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({notes: notes.value})
+      });
+      report = await response.json();
+      if (!response.ok) throw new Error(report.error);
+    }
     proposals = report.items.map((item) => ({...item, selected: false}));
     render();
     get('status').textContent = report.status;
@@ -96,7 +103,7 @@ download.onclick = () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   get('status').textContent = 'Selected proposals exported.';
 };
-fetch('/api/status').then((r) => r.json()).then(({model}) => {
+if (!staticMode) fetch('/api/status').then((r) => r.json()).then(({model}) => {
   get('mode').textContent = model ? 'AI extraction configured' : 'Local ML classifier';
 }).catch(() => { get('mode').textContent = 'Service unavailable'; });
 sync();

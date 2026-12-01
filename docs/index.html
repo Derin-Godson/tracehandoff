@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tracehandoff — Meeting review</title><link rel="stylesheet" href="./style.css"><script type="module" src="./app.js"></script></head>
+<body><header><div class="brand"><span class="mark" aria-hidden="true">◫</span> Tracehandoff</div><span class="header-note">Meeting review</span></header>
+<main><section class="intro"><div><h1>From notes to next steps.</h1><p>Extract decisions, action items, and open questions. Check each one against the original notes before sharing.</p></div><span class="mode" id="mode">Private by design · On-device AI</span></section>
+<div class="workspace"><section class="panel source" aria-labelledby="source-title"><div class="panel-head"><div><h2 id="source-title">Meeting notes</h2><p>Paste notes or try the sample.</p></div><button id="sample" class="subtle">Load sample</button></div>
+<label class="sr-only" for="notes">Meeting notes</label><textarea id="notes" maxlength="12000" placeholder="Paste your meeting notes here…" spellcheck="false"></textarea>
+<div class="panel-foot"><span id="count">0 / 12,000</span><button id="extract" class="primary" disabled>Extract handoff</button></div></section>
+<section class="panel review" aria-labelledby="review-title"><div class="panel-head"><div><h2 id="review-title">Review handoff</h2><p id="summary">Verified excerpts appear alongside each proposal.</p></div><button id="download" class="subtle" disabled>Export Markdown</button></div>
+<div id="results" class="results"><div class="empty"><div aria-hidden="true">◈</div><h3>No proposals yet</h3><p>Run extraction to review what the team decided and what still needs attention.</p></div></div>
+<div class="panel-foot"><span id="status" role="status" aria-live="polite"></span></div></section></div></main></body></html>

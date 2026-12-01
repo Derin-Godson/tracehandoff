@@ -2,6 +2,10 @@
 
 Tracehandoff converts meeting notes into a reviewable handoff for student teams. Suggested commitments, decisions, and open questions appear beside an exact source excerpt. Reviewers select individual proposals and export the approved items as Markdown.
 
+## Live demo
+
+[Open Tracehandoff on GitHub Pages](https://derin-godson.github.io/tracehandoff/). The public demo runs the same default classifier in the browser. Notes stay in the current browser tab, and the demo needs no sign-in, API key or backend. Build this version with npm run build:pages and serve the generated docs/ folder. The optional Ollama integration is available in the local Node application.
+
 ## Run locally
 
 Requires Node.js 22+ and npm.
@@ -32,6 +36,10 @@ In the default mode, Wink classifies unlabelled lines locally. In optional LLM m
 - [Wink Naive Bayes](https://github.com/winkjs/wink-naive-bayes-text-classifier), MIT — embedded text classification.
 
 The product interface, evidence filter, review workflow, and export are original to this project. Dependency releases and transitive versions are recorded in the npm lockfile. Check the chosen model's license before redistribution. The project license is proposed MIT for your review before publication.
+
+## Development disclosure
+
+OpenAI Codex assisted with design, implementation, tests, and documentation during the hackathon sprint. The external components are listed above, with exact dependency versions in the lockfile. esbuild packages the static demo, and jsdom runs frontend workflow tests.
 
 ## Deployment
 
